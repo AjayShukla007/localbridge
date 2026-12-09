@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.12.0.schema.json
+PackageIdentifier: TheNeritic.LocalBridge
+PackageVersion: 2.8.1
+InstallerType: portable
+Commands:
+  - localbridge
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/AjayShukla007/localbridge/releases/download/v2.8.1/localbridge-core-windows-amd64.exe
+    InstallerSha256: 4198B5BFFD577AF7A969C9F9E4CA8EBC734B63F5E6F89CA6E43204205FBC80F3
+  - Architecture: arm64
+    InstallerUrl: https://github.com/AjayShukla007/localbridge/releases/download/v2.8.1/localbridge-core-windows-arm64.exe
+    InstallerSha256: 356493FBEE120B1B1C2FB3156420F26EF58AC2BC8B20B9C555EF4DA3BB813D47
+ManifestType: installer
+ManifestVersion: 1.12.0

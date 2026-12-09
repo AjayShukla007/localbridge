@@ -70,6 +70,7 @@ Download standalone executables directly from [GitHub Releases](https://github.c
 | **Windows** | ARM64 (Surface / Copilot+) | `localbridge-core-windows-arm64.exe` |
 | **Linux** | 64-bit (x86_64) | `localbridge-core-linux-amd64` |
 | **Linux** | ARM64 (Raspberry Pi 4/5) | `localbridge-core-linux-arm64` |
+| **Linux** | ARMv7 (32-bit Raspberry Pi) | `localbridge-core-linux-arm` |
 
 > **Windows SmartScreen:** Direct downloads of unsigned binaries may trigger a Microsoft Defender SmartScreen prompt on first run. Select **More info** -> **Run anyway** to execute the binary, or verify the download SHA-256 hash against `checksums-core.txt`.
 
@@ -90,8 +91,12 @@ lb ./my-project --pin
 # 4. Share publicly with no PIN protection
 lb ./dist --public
 
-# 5. Check system diagnostics and tunnel connectivity
+# 5. Free 1-route foreground HTTP/WebSocket proxy sample
+lb proxy 127.0.0.1:8080 --pin
+
+# 6. Check system diagnostics and generate a redacted support report
 lb doctor
+lb doctor --report
 ```
 
 ---
@@ -139,6 +144,8 @@ LocalBridge Core is 100% free for individual and commercial foreground use. When
 | **Quick-PIN Security (4-digit)** | ✅ Yes | ✅ Yes |
 | **Public Unauthenticated Mode (`--public`)** | ✅ Yes | ✅ Yes |
 | **Concurrent Foreground Shares** | ✅ Unlimited | ✅ Unlimited |
+| **Foreground HTTP/WS Proxy (`lb proxy`)** | ✅ 1-route sample | ✅ Multi-route L7 + MCP (Pro) |
+| **Redacted Support Report (`lb doctor --report`)** | ✅ Yes | ✅ Yes |
 | **Interactive Terminal UI & QR Code** | ✅ Yes | ✅ Yes |
 | **Folder ZIP Downloads** | 1 GB Quota per download | **Unlimited** |
 | **Background Daemon Execution (`--bg`)** | — | ✅ Supported |

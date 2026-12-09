@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.8.1] - 2026-12-08
+
+### Added
+- **Foreground HTTP/WebSocket Proxy Sample (`lb proxy <target>`)**: Added a zero-config, single-route foreground reverse proxy in LocalBridge Core with Quick-PIN (`--pin`), LAN binding (`--lan`), and automatic Cloudflare Quick Tunnel exposure.
+- **Redacted Diagnostic Reports (`lb doctor --report`)**: Generates a sanitized, copy-paste-safe diagnostic summary with sensitive paths, tokens, and credentials scrubbed before sharing.
+- **Machine-Readable Capabilities (`lb status --features-json`) & Explicit Edition Banner**: Added JSON capability reporting and `(Core)` edition labeling (`Local Bridge v2.8.1 (Core)`).
+- **Linux ARMv7 Binary Target**: Added `localbridge-core-linux-arm` alongside Windows (`x64`, `ARM64`), macOS (`Apple Silicon`, `Intel`), and Linux (`x64`, `ARM64`).
+
+### Changed & Fixed
+- **Clean Edition-Specific Help & Activation Guidance**: Streamlined `lb help`, `lb cheat`, `lb help proxy`, and cross-edition `lb activate <key> --replace` workflows.
+- **Windows File-Lock & Registry Resilience**: Hardened Windows self-delete cleanup, alias binary replacement error handling, and registry file-sharing retry behavior during upgrades and activations.
+- **Security & Stability Hardening**: Strengthened SSRF, path-traversal, and rate-limit lockout protections, along with bounded rotating log handling.
+
+---
+
 ## [2.7.4] - 2026-11-24
 
 ### Added
