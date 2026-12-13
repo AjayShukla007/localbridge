@@ -1,17 +1,18 @@
 # LocalBridge Core
 
-> **Instant, zero-config local folder sharing over Cloudflare edge tunnels with Quick-PIN security.**
+> **Zero-config folder sharing and 1-route HTTP/WebSocket proxy over Cloudflare edge tunnels with Quick-PIN protection (`$0`, no account required).**
 
 [![Release](https://img.shields.io/github/v/release/AjayShukla007/localbridge?style=flat-square&color=blue)](https://github.com/AjayShukla007/localbridge/releases)
-[![License](https://img.shields.io/badge/license-Freeware-green?style=flat-square)](https://localbridge.theneritic.com/terms)
+[![License](https://img.shields.io/badge/license-Proprietary%20Freeware-green?style=flat-square)](https://localbridge.theneritic.com/terms)
 [![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey?style=flat-square)]()
 [![Architecture](https://img.shields.io/badge/arch-x64%20%7C%20ARM64%20%7C%20Apple%20Silicon-orange?style=flat-square)]()
 
-LocalBridge Core is a lightweight, zero-dependency command-line utility that lets you securely share any local directory across the internet in under two seconds.
+LocalBridge Core is a single-binary CLI for sharing a local directory or exposing a local dev server/service over HTTPS in seconds — no router port forwarding, no accounts, and no API tokens required.
 
-No router configuration. No port forwarding. No accounts, emails, or API tokens required.
+Need persistent background custom domains (`--domain --bg`), OAuth 2.1 Remote MCP on Cloudflare Workers (`--edge`), GPU concurrency queueing (`--max-concurrent`), or an E2EE `Noise_IK` private mesh (`lb mesh`)? The same installed CLI upgrades in place via `lb activate <YOUR_PRO_LICENSE_KEY>`.
 
 ```bash
+# Share any folder from disk with a 4-digit Quick-PIN
 $ lb . --pin
 
 ╔═══════════════════════════════════════════════════════════╗
@@ -26,6 +27,9 @@ $ lb . --pin
 [*] Starting Cloudflare tunnel...
 [✓] Public URL ready: https://ocean-breeze-california.trycloudflare.com
 [✓] 1-Click URL copied to clipboard: https://ocean-breeze-california.trycloudflare.com?pin=4364
+
+# Or proxy a running local service (1 foreground route, Quick-PIN default)
+$ lb proxy http://localhost:3000 --pin
 ```
 
 ---
@@ -72,7 +76,9 @@ Download standalone executables directly from [GitHub Releases](https://github.c
 | **Linux** | ARM64 (Raspberry Pi 4/5) | `localbridge-core-linux-arm64` |
 | **Linux** | ARMv7 (32-bit Raspberry Pi) | `localbridge-core-linux-arm` |
 
-> **Windows SmartScreen:** Direct downloads of unsigned binaries may trigger a Microsoft Defender SmartScreen prompt on first run. Select **More info** -> **Run anyway** to execute the binary, or verify the download SHA-256 hash against `checksums-core.txt`.
+> **Unsigned Binary Verification:** Direct downloads are not yet Authenticode/Apple notarized. Verify SHA-256 checksums against `checksums-core.txt` before running.
+> - **Windows SmartScreen:** Click **More info** -> **Run anyway** (or run `Unblock-File .\localbridge-core-windows-amd64.exe`).
+> - **macOS Gatekeeper:** Clear quarantine before first launch: `xattr -dr com.apple.quarantine ./localbridge-core-darwin-arm64`.
 
 ---
 
@@ -122,57 +128,54 @@ LocalBridge automatically renders live previews directly in the browser without 
 
 ## Why LocalBridge Core Exists
 
-Sharing local directories across the internet should be as simple as running a command in your terminal. Developers should not have to configure router port forwarding, configure dynamic DNS, or upload private files to third-party cloud storage simply to demo a frontend build, share logs with a colleague, or test a site on a mobile device.
+Sharing local directories or testing a local endpoint across devices should not require router port forwarding, dynamic DNS, or uploading files to third-party servers. LocalBridge Core is provided as an **unmetered, zero-telemetry community utility** for interactive foreground folder sharing and single-route foreground HTTP/WebSocket proxying.
 
-Operating global edge tunnels and routing infrastructure requires ongoing engineering resources and bandwidth. LocalBridge Core is provided as an **unmetered, zero-telemetry community utility** for interactive foreground sharing.
-
-The project is sustainably funded by our **one-time perpetual commercial licenses**:
-- **Personal License ($14.99)**: Activates up to 3 machines for an individual developer.
-- **Team License ($28.99)**: Activates up to 10 machines across engineering teams, agencies, or persistent staging servers.
-
-Commercial licenses provide background daemon execution (`--bg`), branded custom domains (`--domain`), persistent share recovery (`lb start`), and saved share profiles (`lb profile`). This sustainable model allows us to keep Core free, fast, and maintained forever without advertisements, venture capital pressure, or user tracking.
+Core is funded sustainably by **one-time perpetual commercial licenses** (12 months of continuous CLI updates via `lb upgrade`, 14-day refund policy, and perpetual offline Ed25519 verification after the refund window — no monthly tunnel rent or vendor lock-in):
+- **[LocalBridge Share](https://localbridge.theneritic.com/products):** `$14.99` Personal (3 devices) / `$28.99` Team (10 devices) — adds persistent background folder shares (`--bg`), custom Cloudflare domains (`--domain`), embedded Web UI (`lb ui`), saved profiles (`lb profile`), `.lbshare` project configs, custom passwords, and uncapped ZIP exports.
+- **[LocalBridge Pro](https://localbridge.theneritic.com/features/pro):** `$34.99` Personal (3 devices) / `$69.99` Team (25 devices) — includes all Share capabilities plus the multi-route L7 AI/API proxy (`lb proxy up`, `--preset webui/api/webhook/search`), GPU OOM Shield (`--max-concurrent`), OAuth 2.1 + PKCE Remote MCP Workers (`--edge`, zero Node.js), X25519 `Noise_IK` E2EE private mesh (`lb mesh`), and `lb cf` Cloudflare automation (`lb cf init --manual` zero-credential export).
 
 ---
 
-## Core vs. Licensed Commercial Edition
+## Core vs. Share vs. Pro
 
-LocalBridge Core is 100% free for individual and commercial foreground use. When you require persistent background services, custom branding, or team automation, upgrade seamlessly:
+LocalBridge Core is `$0` for individual and commercial foreground use. When you need persistent custom domains or AI/MCP/mesh infrastructure on your own Cloudflare account, upgrade the installed binary in place:
 
-| Capability | LocalBridge Core (Free) | LocalBridge Licensed |
-| :--- | :---: | :---: |
-| **Instant Cloudflare Edge Tunnel** | ✅ Unlimited | ✅ Unlimited |
-| **Quick-PIN Security (4-digit)** | ✅ Yes | ✅ Yes |
-| **Public Unauthenticated Mode (`--public`)** | ✅ Yes | ✅ Yes |
-| **Concurrent Foreground Shares** | ✅ Unlimited | ✅ Unlimited |
-| **Foreground HTTP/WS Proxy (`lb proxy`)** | ✅ 1-route sample | ✅ Multi-route L7 + MCP (Pro) |
-| **Redacted Support Report (`lb doctor --report`)** | ✅ Yes | ✅ Yes |
-| **Interactive Terminal UI & QR Code** | ✅ Yes | ✅ Yes |
-| **Folder ZIP Downloads** | 1 GB Quota per download | **Unlimited** |
-| **Background Daemon Execution (`--bg`)** | — | ✅ Supported |
-| **Branded Custom Domains (`--domain`)** | — | ✅ Supported |
-| **Custom Alpha Passwords (`--password`)** | — | ✅ Supported |
-| **Saved Share Profiles (`lb profile`)** | — | ✅ Supported |
-| **Persistent Shares Lifecycle (`lb start`/`stop`)** | — | ✅ Supported |
-| **Local Web Management Dashboard (`lb ui`)** | — | ✅ Supported |
-| **Pricing** | **Free Forever ($0)** | **[$14.99 Personal](https://localbridge.theneritic.com/#pricing) / [$28.99 Team](https://localbridge.theneritic.com/#pricing)** |
+| Capability | Core (`$0`) | Share (`$14.99 / $28.99`) | Pro (`$34.99 / $69.99`) |
+| :--- | :---: | :---: | :---: |
+| **Account-Free Quick Tunnels & `--lan`** | Foreground | Unlimited | Unlimited |
+| **Quick-PIN & Public Share Modes** | Yes | Yes | Yes |
+| **Folder ZIP Downloads** | Up to 1 GB per ZIP | Uncapped (configurable) | Uncapped (configurable) |
+| **Foreground HTTP/WS Proxy (`lb proxy <target>`)** | 1-route sample | 1-route sample | Multi-route L7 (`<1ms` hot-swap) |
+| **Background Daemons (`--bg`) & Custom `--domain`** | — | Folder shares | Folder shares + Proxy + Mesh |
+| **Web Dashboard (`lb ui`), Profiles, `.lbshare`** | — | Yes | Yes |
+| **AI/GPU OOM Shield (`--max-concurrent`) & SSE Keepalives** | — | — | Yes (`--domain` / `--edge` / `--lan`) |
+| **OAuth 2.1 + PKCE Remote MCP (`--cmd` / HTTP on `--edge`)** | — | — | Yes (zero Node.js / Wrangler) |
+| **Local Webhook Sig Verification (`--preset webhook`)** | — | — | Stripe, GitHub, Gumroad, HMAC |
+| **E2EE `Noise_IK` Mesh (`lb mesh`) & `lb cf` Automation** | — | — | Yes (`lb cf init --manual` included) |
+| **Device Limit & Terms** | Unlimited personal | `3` Personal / `10` Team · Perpetual v2.x | `3` Personal / `25` Team · Perpetual v2.x |
 
-### Upgrading to the Licensed Edition
-Already running LocalBridge Core? When you purchase a license, unlock all commercial features immediately without re-installing:
+### Upgrading In Place
+Already running LocalBridge Core? When you purchase Share or Pro, unlock your edition in place without re-configuring PATH:
 
 ```bash
-lb activate YOUR_LICENSE_KEY
+# Fresh activation from Core
+lb activate <YOUR_LICENSE_KEY>
+
+# Swapping an existing Share license to Pro
+lb activate <YOUR_PRO_LICENSE_KEY> --replace
 ```
 
-Your license is verified securely with our edge API, preserving your existing configuration, shell aliases, and active terminal sessions with zero downtime.
+Core downloads the matching edition binary over HTTPS, verifies its SHA-256 checksum, and updates your `localbridge` / `lb` binary directly (including Homebrew, Scoop, and WinGet Core installs — open a new terminal if your shell caches the old shim path). Use `lb upgrade` afterward for licensed updates; `brew upgrade` / `scoop update` are only needed to update Core itself.
 
 ---
 
-## Security & Architecture
+## Security, Trust & Architecture
 
-- **No Open Ports**: Uses outbound Cloudflare tunnels over QUIC/HTTP2. Works reliably behind NAT, corporate firewalls, and VPNs.
-- **Zero Account Tracking**: Core does not collect telemetry, email addresses, or user identities.
-- **Local Host PIN Validation**: Quick-PINs are cryptographically generated and verified locally on your machine. The Cloudflare edge never receives or stores your PIN.
-- **Sandboxed File Serving**: Strict directory-jail enforcement prevents path traversal attacks (`../`).
+- **Proprietary Closed-Source Transparency:** LocalBridge binaries are closed-source proprietary software. Every binary hash is published in `checksums-core.txt` and on [`/proof#verify`](https://localbridge.theneritic.com/proof#verify) for pre-execution verification.
+- **Zero-Credential Cloudflare Auditability (Pro):** Never want to give a binary your Cloudflare API token? `lb cf init --manual` exports 100% of the generated `cloudflared` YAML and `ztap-worker.mjs` source to `./localbridge-export` so you can inspect every line and deploy manually.
+- **No Open Ports & Zero Telemetry:** Uses outbound Cloudflare tunnels. Core does not collect telemetry, emails, or user identities; licensed editions verify offline via Ed25519 after the 14-day refund window.
+- **Local Host PIN Validation & High-Risk Guardrail:** Quick-PINs are generated and checked locally on your host. In `lb proxy`, a sub-200ms probe refuses unauthenticated `--public` exposure on fingerprinted AI/database services (Ollama, ComfyUI, Postgres, Redis) unless `--unsafe-allow-public` is passed explicitly.
+- **Sandboxed File Serving:** Strict directory-jail enforcement prevents path traversal attacks (`../`) and respects `.lbignore` masking.
 
 ---
 
@@ -180,7 +183,7 @@ Your license is verified securely with our edge API, preserving your existing co
 
 Found a bug or have a suggestion? Open an issue in our [GitHub Issue Tracker](https://github.com/AjayShukla007/localbridge/issues).
 
-If LocalBridge Core saves you time, please star ⭐ the repository on GitHub to support our open developer mission.
+If LocalBridge Core saves you time, please star ⭐ the repository on GitHub to support this free Core CLI.
 
 ---
 
