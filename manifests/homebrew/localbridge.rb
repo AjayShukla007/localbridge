@@ -5,23 +5,23 @@ class Localbridge < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/AjayShukla007/localbridge/releases/download/v2.8.1/localbridge-core-darwin-arm64"
-      sha256 "b9a6701cc812bf6f49b31cb9af609cb4e87bebc35d38826614bb16a0938a3a59"
+      url "https://github.com/AjayShukla007/localbridge/releases/download/v2.8.2/localbridge-core-darwin-arm64"
+      sha256 "f44ad172c9c9ab39e5aa77d1b92cb1b3fb522583b464b0ceb65a8126b47c8b8f"
     end
     on_intel do
-      url "https://github.com/AjayShukla007/localbridge/releases/download/v2.8.1/localbridge-core-darwin-amd64"
-      sha256 "86302dad0b652ec6deee4cba672b2efb554622978a4c5fe518878c564f6f716d"
+      url "https://github.com/AjayShukla007/localbridge/releases/download/v2.8.2/localbridge-core-darwin-amd64"
+      sha256 "931c8b6b4d58e3b4a6a6251116bab61a85297924498cf08596c2c5db22ef6722"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/AjayShukla007/localbridge/releases/download/v2.8.1/localbridge-core-linux-arm64"
-      sha256 "21d4566a7d22dbbce0790ee5cfde1e659c6a47844f136e00b8822cfbb1db3bbf"
+      url "https://github.com/AjayShukla007/localbridge/releases/download/v2.8.2/localbridge-core-linux-arm64"
+      sha256 "c0be19c69edb0c292f4e9c59af67930c009d5d90467b6f6ec75a812fc1ed70a5"
     end
     on_intel do
-      url "https://github.com/AjayShukla007/localbridge/releases/download/v2.8.1/localbridge-core-linux-amd64"
-      sha256 "7e8bcd0038fc948fdc2f7f93cb611a28b32e53068dde8c808af406ab2b02286c"
+      url "https://github.com/AjayShukla007/localbridge/releases/download/v2.8.2/localbridge-core-linux-amd64"
+      sha256 "1117804c7f80c606b8c58025fe0a06b8c19c75564c10afdc45089199f820ee36"
     end
   end
 

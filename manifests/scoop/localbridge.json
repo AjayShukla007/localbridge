@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-  "version": "2.8.1",
+  "version": "2.8.2",
   "description": "Instant, secure local folder sharing over Cloudflare tunnels with Quick-PIN security",
   "homepage": "https://localbridge.theneritic.com",
   "license": {
@@ -9,12 +9,12 @@
   },
   "architecture": {
     "64bit": {
-      "url": "https://github.com/AjayShukla007/localbridge/releases/download/v2.8.1/localbridge-core-windows-amd64.exe#/localbridge.exe",
-      "hash": "4198b5bffd577af7a969c9f9e4ca8ebc734b63f5e6f89ca6e43204205fbc80f3"
+      "url": "https://github.com/AjayShukla007/localbridge/releases/download/v2.8.2/localbridge-core-windows-amd64.exe#/localbridge.exe",
+      "hash": "8f7d236746698692f49231b3bdd7cfac7580cac76aff4e268a5a15f0e13673b3"
     },
     "arm64": {
-      "url": "https://github.com/AjayShukla007/localbridge/releases/download/v2.8.1/localbridge-core-windows-arm64.exe#/localbridge.exe",
-      "hash": "356493fbee120b1b1c2fb3156420f26ef58ac2bc8b20b9c555ef4da3bb813d47"
+      "url": "https://github.com/AjayShukla007/localbridge/releases/download/v2.8.2/localbridge-core-windows-arm64.exe#/localbridge.exe",
+      "hash": "4f11e29adfa23c0930341d325f8349628a9bac52781300481c06a01467e700d7"
     }
   },
   "bin": [

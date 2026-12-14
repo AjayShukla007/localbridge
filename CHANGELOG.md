@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.8.2] - 2026-12-14
+
+### Fixed & Improved
+- **Windows Install, Uninstall & Activation Resilience**: Added atomic rollback of `localbridge.exe` if `lb.exe` alias replacement fails on Windows, ensured background daemons are cleanly stopped before uninstall/reinstall, used `-LiteralPath` PowerShell quoting in self-delete cleanup scripts (safe with `[` / `]` paths), and tightened Windows daemon process image matching and termination waits.
+- **Diagnostic Log Redaction & CI Parity**: Expanded sensitive query/assignment redaction (`code`, `pass`) and hardened cross-platform Core/Share/Pro smoke verification across Windows ARM64 and Unix targets.
+
 ## [2.8.1] - 2026-12-08
 
 ### Added
