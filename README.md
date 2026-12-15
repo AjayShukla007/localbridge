@@ -107,6 +107,20 @@ lb doctor --report
 
 ---
 
+## Live Demo: Remote MCP with Claude.ai (Pro)
+
+One command wraps a local stdio MCP server (`C:\demo-mcp`) behind OAuth 2.1 + PKCE and a 4-digit local Approve PIN on your own `*.workers.dev` Cloudflare Worker, then executes live reads and writes from Claude.ai Connectors:
+
+```powershell
+lb proxy up mcp --cmd "npx -y @modelcontextprotocol/server-filesystem C:\demo-mcp" --edge
+```
+
+![LocalBridge Pro Remote MCP Demo with Claude.ai](assets/demos/demo-claude-mcp.gif)
+
+See the [Remote MCP docs](https://localbridge.theneritic.com/docs/mcp) or [LocalBridge Pro overview](https://localbridge.theneritic.com/features/pro).
+
+---
+
 ## The Recipient Experience
 
 When you share an `lb .` link, the recipient opens a secure, responsive web explorer in their desktop or mobile browser.
